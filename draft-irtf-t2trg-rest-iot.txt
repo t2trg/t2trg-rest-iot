@@ -5,9 +5,9 @@
 Network Working Group                                         A. Keränen
 Internet-Draft                                                  Ericsson
 Intended status: Informational                               M. Kovatsch
-Expires: 22 March 2027                                           Siemens
+Expires: 24 June 2027                                            Siemens
                                                                K. Hartke
-                                                       18 September 2026
+                                                        21 December 2026
 
 
        Guidance on RESTful Design for Internet of Things Systems
@@ -50,7 +50,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 22 March 2027.
+   This Internet-Draft will expire on 24 June 2027.
 
 Copyright Notice
 
@@ -591,7 +591,20 @@ Table of Contents
    the order of the query parameters matters in URIs is up to the server
    implementation; they might even be re-ordered, for instance by
    intermediaries.  Therefore, applications should not rely on their
-   order; see Section 3.3.4 of [RFC6943] for more details.
+   order; see Section 3.3.4 of [RFC6943] for more details.  Beyond the
+   syntax in [RFC3986], there is no generic specification for how the
+   query component is structured: the "name=value" convention comes from
+   HTML form submission and is not uniformly implemented, for instance
+   for a name that occurs more than once, so a server has to specify the
+   format it accepts.  CoAP carries each query parameter as a separate
+   Uri-Query Option, which avoids the splitting ambiguity (Section 6.4
+   of [RFC7252]).
+
+   For large, binary, or structured parameters, carrying them in the
+   request content with FETCH or QUERY (see Section 3.5) is usually a
+   better fit, at the cost of addressability, since a URI with a query
+   component can be stored and passed on as a reference to the
+   parameterized result.
 
    When using HTTP, care must be taken with values that contain
    characters with special meaning in URI paths, such as "/" in JSON
@@ -1546,9 +1559,9 @@ Table of Contents
               Brinckman, B., Mohan, R., and B. Sanford, "An Application
               Layer Interface for Non-Internet-connected Physical
               Components (NIPC)", Work in Progress, Internet-Draft,
-              draft-ietf-asdf-nipc-22, 15 September 2026,
+              draft-ietf-asdf-nipc-23, 1 December 2026,
               <https://datatracker.ietf.org/doc/html/draft-ietf-asdf-
-              nipc-22>.
+              nipc-23>.
 
    [I-D.ietf-core-cacheable-oscore]
               Amsüss, C. and M. Tiloca, "End-to-End Protected and
@@ -1563,9 +1576,9 @@ Table of Contents
               Jimenez, J., Koster, M., and A. Keränen, "A publish-
               subscribe architecture for the Constrained Application
               Protocol (CoAP)", Work in Progress, Internet-Draft, draft-
-              ietf-core-coap-pubsub-21, 2 July 2026,
+              ietf-core-coap-pubsub-22, 2 November 2026,
               <https://datatracker.ietf.org/doc/html/draft-ietf-core-
-              coap-pubsub-21>.
+              coap-pubsub-22>.
 
    [I-D.ietf-core-coral]
               Amsüss, C. and T. Fossati, "The Constrained RESTful
@@ -1591,9 +1604,9 @@ Table of Contents
    [I-D.ietf-jsonschema-json-schema]
               Dusseault, L. M., Wright, A., and H. H. Andrews, "JSON
               Schema", Work in Progress, Internet-Draft, draft-ietf-
-              jsonschema-json-schema-03, 26 August 2026,
+              jsonschema-json-schema-04, 13 October 2026,
               <https://datatracker.ietf.org/doc/html/draft-ietf-
-              jsonschema-json-schema-03>.
+              jsonschema-json-schema-04>.
 
    [IANA-CoAP-media]
               "CoAP Content-Formats", n.d.,
